@@ -146,6 +146,138 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Vision Cards Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-foreground animate-fade-in">
+            Our Vision & Expertise
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { num: "1", title: "Web Development", desc: "Building and maintaining websites with cutting-edge technologies, from static pages to complex web applications." },
+              { num: "2", title: "Modern Technologies", desc: "Leveraging the latest frameworks and tools to create scalable, performant solutions for your business." },
+              { num: "3", title: "Digital Experiences", desc: "Creating engaging digital experiences with deep understanding of user behavior and modern design principles." }
+            ].map((item, index) => (
+              <div 
+                key={index}
+                className="group relative bg-card border-2 border-primary/20 rounded-xl p-8 hover:border-primary transition-all duration-500 hover:-translate-y-2 hover:shadow-elegant animate-fade-in cursor-pointer overflow-hidden"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div className="absolute top-4 right-4 text-6xl font-bold text-primary/10 group-hover:text-primary/20 transition-colors">
+                  {item.num}
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-foreground relative z-10">{item.title}</h3>
+                <p className="text-muted-foreground relative z-10">{item.desc}</p>
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Hover Section */}
+      <section className="py-20 accent-gradient overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-accent-foreground animate-fade-in-left space-y-6">
+              <h2 className="text-5xl md:text-6xl font-bold leading-tight">
+                Join Our Growing Community
+              </h2>
+              <p className="text-xl opacity-90">
+                Be part of 20,000+ specialists who trust WebDesino for their digital success.
+              </p>
+              <div className="flex gap-4">
+                <Button size="lg" className="bg-background text-foreground hover:bg-background/90 transition-all hover:scale-105">
+                  Start Your Project
+                </Button>
+                <Button size="lg" variant="outline" className="border-2 border-accent-foreground text-accent-foreground hover:bg-accent-foreground hover:text-accent transition-all hover:scale-105" asChild>
+                  <Link to="/portfolio">See Our Work →</Link>
+                </Button>
+              </div>
+            </div>
+            <div className="relative h-96 animate-fade-in-right">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative w-64 h-64">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-48 h-48 rounded-full bg-background/20 backdrop-blur-sm flex items-center justify-center border-2 border-accent-foreground/30">
+                      <div className="text-center">
+                        <div className="text-5xl font-bold text-accent-foreground">20k+</div>
+                        <div className="text-sm text-accent-foreground/80">Specialists</div>
+                      </div>
+                    </div>
+                  </div>
+                  {[...Array(12)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="absolute w-12 h-12 rounded-full animate-float"
+                      style={{
+                        background: `hsl(${i * 30}, 70%, 60%)`,
+                        top: `${50 + 40 * Math.cos((i * 30 * Math.PI) / 180)}%`,
+                        left: `${50 + 40 * Math.sin((i * 30 * Math.PI) / 180)}%`,
+                        transform: 'translate(-50%, -50%)',
+                        animationDelay: `${i * 0.1}s`,
+                        animationDuration: '3s',
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Success Stories Preview */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12 animate-fade-in">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+              Our Success Stories
+            </h2>
+            <div className="h-1 w-32 mx-auto bg-gradient-to-r from-primary to-accent rounded-full mb-8" />
+          </div>
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
+            {["eCommerce", "Web Solutions", "Mobile Apps", "ERP/CRM", "Digital Marketing"].map((cat, i) => (
+              <button
+                key={i}
+                className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 ${
+                  i === 0 ? 'bg-primary text-primary-foreground shadow-elegant' : 'bg-card text-foreground hover:bg-primary/10'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { title: "The City of Lights", location: "Paris, France", desc: "Experience the timeless romance and grandeur of Paris.", growth: "74%" },
+              { title: "Tranquility and Tradition", location: "Kyoto, Japan", desc: "Step into Japan's serene blend of nature, temples, and culture.", growth: "83%" },
+              { title: "Aegean Elegance", location: "Santorini, Greece", desc: "Where whitewashed beauty meets deep blue horizons.", growth: "66%" },
+              { title: "Adventure Meets Coast", location: "Cape Town, South Africa", desc: "A thrilling mix of mountain, ocean, and vibrant city life.", growth: "19%" }
+            ].map((project, index) => (
+              <Card
+                key={index}
+                className="overflow-hidden group hover:shadow-elegant transition-all duration-500 hover:-translate-y-2 animate-fade-in cursor-pointer"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div className="aspect-video bg-gradient-to-br from-primary/20 to-accent/20 group-hover:scale-110 transition-transform duration-500" />
+                <div className="p-6 bg-primary text-primary-foreground">
+                  <div className="text-sm mb-2 opacity-90">DESTINATION: {project.location}</div>
+                  <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
+                  <p className="mb-4 opacity-90">{project.desc}</p>
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1 h-1 bg-primary-foreground/30 rounded-full overflow-hidden">
+                      <div className="h-full bg-primary-foreground rounded-full" style={{ width: project.growth }} />
+                    </div>
+                    <span className="text-sm font-bold">Growth: {project.growth}</span>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose Us */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">

@@ -6,6 +6,17 @@ import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+import L from 'leaflet';
+
+// Fix for default marker icon
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
 
 const Contact = () => {
   const { toast } = useToast();
@@ -67,7 +78,7 @@ const Contact = () => {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <div className="animate-fade-in-left">
-              <Card className="p-8 shadow-elegant">
+              <Card className="p-8 shadow-elegant hover:shadow-hover transition-all duration-500">
                 <h2 className="text-3xl font-bold mb-6 text-foreground">
                   Send Us a Message
                 </h2>
@@ -80,7 +91,7 @@ const Contact = () => {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="John Doe"
-                      className="mt-2"
+                      className="mt-2 transition-all focus:scale-[1.02]"
                     />
                   </div>
                   <div>
@@ -92,7 +103,7 @@ const Contact = () => {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="john@example.com"
-                      className="mt-2"
+                      className="mt-2 transition-all focus:scale-[1.02]"
                     />
                   </div>
                   <div>
@@ -103,7 +114,7 @@ const Contact = () => {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+1 (555) 123-4567"
-                      className="mt-2"
+                      className="mt-2 transition-all focus:scale-[1.02]"
                     />
                   </div>
                   <div>
@@ -114,7 +125,7 @@ const Contact = () => {
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="Project Inquiry"
-                      className="mt-2"
+                      className="mt-2 transition-all focus:scale-[1.02]"
                     />
                   </div>
                   <div>
@@ -125,45 +136,36 @@ const Contact = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your project..."
-                      className="mt-2 min-h-[150px]"
+                      className="mt-2 min-h-[150px] transition-all focus:scale-[1.02]"
                     />
                   </div>
                   <Button 
                     type="submit" 
-                    size="lg" 
-                    className="w-full hero-gradient text-primary-foreground hover:shadow-hover transition-all"
+                    size="lg"
+                    className="w-full hero-gradient text-primary-foreground hover:shadow-hover transition-all hover:scale-105"
                   >
-                    <Send className="mr-2" /> Send Message
+                    Send Message <Send className="ml-2 w-4 h-4" />
                   </Button>
                 </form>
               </Card>
             </div>
 
-            {/* Contact Info */}
-            <div className="animate-fade-in-right space-y-8">
-              <div>
-                <h2 className="text-3xl font-bold mb-6 text-foreground">
-                  Contact Information
-                </h2>
-                <p className="text-lg text-muted-foreground mb-8">
-                  Reach out to us through any of these channels. We're here to answer your questions and discuss your project.
-                </p>
-              </div>
-
+            {/* Contact Information */}
+            <div className="space-y-6 animate-fade-in-right">
+              <h2 className="text-3xl font-bold mb-8 text-foreground">
+                Contact Information
+              </h2>
               {contactInfo.map((info, index) => (
-                <Card
+                <Card 
                   key={index}
-                  className="p-6 hover:shadow-elegant transition-all duration-300 hover:-translate-y-1"
+                  className="p-6 hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 cursor-pointer group"
                 >
-                  <a
-                    href={info.link}
-                    className="flex items-start gap-4 group"
-                  >
+                  <a href={info.link} className="flex items-start gap-4">
                     <div className="text-primary group-hover:scale-110 transition-transform">
                       {info.icon}
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold mb-1 text-foreground">
+                      <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
                         {info.title}
                       </h3>
                       <p className="text-muted-foreground">
@@ -173,15 +175,15 @@ const Contact = () => {
                   </a>
                 </Card>
               ))}
-
-              <Card className="p-8 bg-gradient-to-br from-primary/10 to-accent/10 border-none">
+              
+              <Card className="p-6 bg-gradient-to-br from-primary/10 to-accent/10 border-none shadow-elegant">
                 <h3 className="text-2xl font-bold mb-4 text-foreground">
                   Business Hours
                 </h3>
                 <div className="space-y-2 text-muted-foreground">
-                  <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
-                  <p>Saturday: 10:00 AM - 4:00 PM</p>
-                  <p>Sunday: Closed</p>
+                  <p><strong className="text-foreground">Monday - Friday:</strong> 9:00 AM - 6:00 PM</p>
+                  <p><strong className="text-foreground">Saturday:</strong> 10:00 AM - 4:00 PM</p>
+                  <p><strong className="text-foreground">Sunday:</strong> Closed</p>
                 </div>
               </Card>
             </div>
@@ -190,19 +192,34 @@ const Contact = () => {
       </section>
 
       {/* Map Section */}
-      <section className="py-20 bg-secondary/30">
+      <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
-          <div className="animate-fade-in">
-            <Card className="overflow-hidden shadow-elegant">
-              <div className="aspect-video bg-muted flex items-center justify-center">
-                <div className="text-center text-muted-foreground">
-                  <MapPin className="w-16 h-16 mx-auto mb-4" />
-                  <p className="text-lg">Map Integration Placeholder</p>
-                  <p className="text-sm">123 Digital Street, Tech City, TC 12345</p>
-                </div>
-              </div>
-            </Card>
-          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-foreground animate-fade-in">
+            Find Us Here
+          </h2>
+          <Card className="overflow-hidden shadow-elegant animate-scale-in hover:shadow-hover transition-all duration-500">
+            <div className="h-[500px] w-full relative">
+              <MapContainer 
+                center={[40.7128, -74.0060] as [number, number]} 
+                zoom={13} 
+                scrollWheelZoom={false}
+                style={{ height: '100%', width: '100%', zIndex: 0 }}
+              >
+                <TileLayer
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                <Marker position={[40.7128, -74.0060] as [number, number]}>
+                  <Popup>
+                    <div className="text-center p-2">
+                      <h3 className="font-bold text-lg mb-1">WebDesino</h3>
+                      <p className="text-sm">123 Digital Street</p>
+                      <p className="text-sm">Tech City, TC 12345</p>
+                    </div>
+                  </Popup>
+                </Marker>
+              </MapContainer>
+            </div>
+          </Card>
         </div>
       </section>
     </div>
