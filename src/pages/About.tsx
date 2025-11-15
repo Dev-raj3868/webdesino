@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Target, Heart, Lightbulb, Users, Award, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
+import SEO from "@/components/SEO";
 import aboutTeam from "@/assets/about-team.jpg";
 
 const About = () => {
@@ -37,6 +38,12 @@ const About = () => {
 
   return (
     <div className="min-h-screen pt-20">
+      <SEO 
+        title="About WebDesino - Expert Team of Designers & Developers in Delhi NCR"
+        description="Learn about WebDesino's passionate team of designers, developers, and digital strategists. Discover our mission, values, and commitment to creating exceptional digital experiences."
+        keywords="about WebDesino, web development company Delhi, digital agency team, our mission, our values"
+      />
+      
       {/* Hero Section */}
       <section className="hero-gradient py-20">
         <div className="container mx-auto px-4 text-center animate-fade-in">

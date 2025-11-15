@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Code, Smartphone, TrendingUp, Palette, Database, Shield, Cloud, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
+import SEO from "@/components/SEO";
 
 const Services = () => {
   const services = [
@@ -105,6 +106,12 @@ const Services = () => {
 
   return (
     <div className="min-h-screen pt-20">
+      <SEO 
+        title="Our Services - Web Development, Mobile Apps & Digital Marketing | WebDesino"
+        description="Explore WebDesino's comprehensive digital services including web development, mobile app development, UI/UX design, digital marketing, and more. Transform your business with our expert solutions."
+        keywords="web development services, mobile app development, UI/UX design, digital marketing, SEO services, cloud solutions, ecommerce development"
+      />
+      
       {/* Hero Section */}
       <section className="hero-gradient py-20">
         <div className="container mx-auto px-4 text-center animate-fade-in">
