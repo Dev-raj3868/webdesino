@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import { useState } from "react";
+import SEO from "@/components/SEO";
 
 const Portfolio = () => {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -74,6 +75,12 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen pt-20">
+      <SEO 
+        title="Our Portfolio - Success Stories & Case Studies | WebDesino"
+        description="View WebDesino's portfolio of successful web development, mobile app, and design projects. See how we've helped businesses transform their digital presence."
+        keywords="portfolio, case studies, web development projects, mobile app projects, design showcase"
+      />
+      
       {/* Hero Section */}
       <section className="hero-gradient py-20">
         <div className="container mx-auto px-4 text-center animate-fade-in">

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import Navigation from "./Navigation";
 import Chatbot from "./Chatbot";
+import WhatsAppButton from "./WhatsAppButton";
 import { Facebook, Twitter, Instagram, Linkedin, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -14,6 +15,7 @@ const Layout = ({ children }: LayoutProps) => {
       <Navigation />
       <main className="flex-1">{children}</main>
       <Chatbot />
+      <WhatsAppButton />
       
       {/* Footer */}
       <footer className="bg-foreground text-background py-12">

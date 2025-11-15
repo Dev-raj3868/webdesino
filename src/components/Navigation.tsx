@@ -42,17 +42,14 @@ const Navigation = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative text-foreground hover:text-primary transition-colors font-medium ${
-                  location.pathname === link.path ? "text-primary" : ""
+                className={`relative text-foreground hover:text-primary transition-colors font-medium after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left ${
+                  location.pathname === link.path ? "text-primary after:scale-x-100" : ""
                 }`}
               >
                 {link.label}
-                {location.pathname === link.path && (
-                  <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary" />
-                )}
               </Link>
             ))}
-            <Button className="hero-gradient text-primary-foreground hover:shadow-hover transition-all">
+            <Button className="hero-gradient text-primary-foreground hover:shadow-hover transition-all ripple hover:scale-105">
               Get Started
             </Button>
           </div>
@@ -68,20 +65,20 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 animate-fade-in">
+          <div className="md:hidden py-4 animate-slide-up bg-background/95 backdrop-blur-md rounded-lg mt-2">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`block py-3 text-foreground hover:text-primary transition-colors ${
-                  location.pathname === link.path ? "text-primary font-semibold" : ""
+                className={`block py-3 px-4 text-foreground hover:text-primary transition-all ripple rounded-lg ${
+                  location.pathname === link.path ? "text-primary font-semibold bg-primary/10" : "hover:bg-secondary"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            <Button className="w-full mt-4 hero-gradient text-primary-foreground">
+            <Button className="w-full mt-4 hero-gradient text-primary-foreground ripple">
               Get Started
             </Button>
           </div>

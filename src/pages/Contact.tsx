@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import SEO from "@/components/SEO";
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -60,6 +61,12 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen pt-20">
+      <SEO 
+        title="Contact Us - Get In Touch with WebDesino | Delhi NCR"
+        description="Contact WebDesino for web development, mobile apps, and digital marketing services. Let's discuss your project and bring your vision to life."
+        keywords="contact WebDesino, get in touch, web development inquiry, project consultation"
+      />
+      
       {/* Hero Section */}
       <section className="hero-gradient py-20">
         <div className="container mx-auto px-4 text-center animate-fade-in">
