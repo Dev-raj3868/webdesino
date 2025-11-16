@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -60,6 +61,10 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen pt-20">
+      <SEO 
+        title="Contact Us - Get In Touch With WebDesino | Delhi NCR"
+        description="Contact WebDesino for web development, mobile app, and digital marketing services. Located in Delhi NCR. Call +1 (555) 123-4567 or email info@webdesino.com"
+      />
       {/* Hero Section */}
       <section className="hero-gradient py-20">
         <div className="container mx-auto px-4 text-center animate-fade-in">
