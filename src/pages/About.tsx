@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Target, Heart, Lightbulb, Users, Award, TrendingUp } from "lucide-react";
@@ -37,6 +38,10 @@ const About = () => {
 
   return (
     <div className="min-h-screen pt-20">
+      <SEO 
+        title="About WebDesino - Leading Web Development Company in Delhi"
+        description="Learn about WebDesino, a premier web development and digital solutions company in Delhi NCR with 10+ years of experience delivering excellence."
+      />
       {/* Hero Section */}
       <section className="hero-gradient py-20">
         <div className="container mx-auto px-4 text-center animate-fade-in">
