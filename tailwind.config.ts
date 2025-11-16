@@ -99,28 +99,6 @@ export default {
         "scroll": {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" }
-        },
-        "bounce-attention": {
-          "0%, 100%": { transform: "translateY(0) scale(1)" },
-          "25%": { transform: "translateY(-8px) scale(1.05)" },
-          "50%": { transform: "translateY(0) scale(1)" },
-          "75%": { transform: "translateY(-4px) scale(1.02)" }
-        },
-        "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(255, 101, 47, 0.4)" },
-          "50%": { boxShadow: "0 0 40px rgba(255, 101, 47, 0.8)" }
-        },
-        "slide-up": {
-          "0%": { transform: "translateY(10px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" }
-        },
-        "typing": {
-          "0%, 100%": { opacity: "0.3" },
-          "50%": { opacity: "1" }
-        },
-        "shimmer": {
-          "0%": { backgroundPosition: "-1000px 0" },
-          "100%": { backgroundPosition: "1000px 0" }
         }
       },
       animation: {
@@ -133,11 +111,6 @@ export default {
         "float": "float 3s ease-in-out infinite",
         "bounce-slow": "bounce-slow 2s ease-in-out infinite",
         "scroll": "scroll 40s linear infinite",
-        "bounce-attention": "bounce-attention 2s ease-in-out infinite",
-        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
-        "slide-up": "slide-up 0.3s ease-out",
-        "typing": "typing 1.4s ease-in-out infinite",
-        "shimmer": "shimmer 2s linear infinite",
       },
     },
   },

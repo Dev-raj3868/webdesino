@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ArrowRight, Code, Smartphone, TrendingUp, Palette, Users, Award } from "lucide-react";
 import { Link } from "react-router-dom";
-import SEO from "@/components/SEO";
 import heroImage from "@/assets/hero-image.jpg";
 
 const Home = () => {
@@ -38,27 +37,21 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      <SEO 
-        title="WebDesino - Premium Digital Solutions & Web Development Company in Delhi NCR"
-        description="Transform your business with WebDesino's expert web development, mobile app development, UI/UX design, and digital marketing services in Delhi NCR. Get stunning, SEO-optimized websites that drive results."
-        keywords="web development Delhi, web design company Delhi NCR, mobile app development, digital marketing services, SEO services Delhi, UI/UX design, website development India"
-      />
-      
-      {/* Hero Section with Parallax */}
-      <section className="relative hero-gradient min-h-[90vh] flex items-center pt-20 overflow-hidden parallax" style={{backgroundImage: `linear-gradient(135deg, rgba(255, 101, 47, 0.95) 0%, rgba(255, 101, 47, 0.85) 100%), url(${heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center'}}>
+      {/* Hero Section */}
+      <section className="relative hero-gradient min-h-[90vh] flex items-center pt-20 overflow-hidden">
         <div className="container mx-auto px-4 py-16">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-primary-foreground animate-fade-in-left">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
                 Premium Digital Solutions That Deliver Results
               </h1>
-              <p className="text-lg sm:text-xl md:text-2xl mb-8 opacity-90">
+              <p className="text-xl md:text-2xl mb-8 opacity-90">
                 Transform your business with innovative web design, development, and digital marketing services.
               </p>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+              <div className="flex flex-wrap gap-4">
                 <Button 
                   size="lg" 
-                  className="bg-accent hover:bg-accent/90 text-accent-foreground text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 shadow-hover transition-all hover:scale-105 ripple"
+                  className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 py-6 shadow-hover transition-all hover:scale-105"
                   asChild
                 >
                   <Link to="/services">
@@ -68,15 +61,19 @@ const Home = () => {
                 <Button 
                   size="lg" 
                   variant="outline" 
-                  className="bg-background/10 border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 transition-all hover:scale-105 ripple"
+                  className="bg-background/10 border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary text-lg px-8 py-6 transition-all hover:scale-105"
                   asChild
                 >
                   <Link to="/portfolio">View Portfolio</Link>
                 </Button>
               </div>
             </div>
-            <div className="animate-fade-in-right hidden lg:block">
-              <div className="rounded-2xl shadow-elegant hover:shadow-hover transition-all duration-500 hover:scale-105 card-tilt bg-white/10 backdrop-blur-sm p-8 h-96"></div>
+            <div className="animate-fade-in-right">
+              <img 
+                src={heroImage} 
+                alt="WebDesino Team" 
+                className="rounded-2xl shadow-elegant hover:shadow-hover transition-all duration-500 hover:scale-105"
+              />
             </div>
           </div>
         </div>
@@ -306,19 +303,19 @@ const Home = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 sm:py-20 accent-gradient">
+      <section className="py-20 accent-gradient">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className="text-center text-accent-foreground animate-scale-in hover:scale-110 transition-transform duration-300 card-tilt cursor-pointer"
+                className="text-center text-accent-foreground animate-scale-in"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="text-4xl sm:text-5xl md:text-6xl font-bold mb-2 icon-pulse">
+                <div className="text-5xl md:text-6xl font-bold mb-2">
                   {stat.number}
                 </div>
-                <div className="text-base sm:text-lg md:text-xl opacity-90">
+                <div className="text-lg md:text-xl opacity-90">
                   {stat.label}
                 </div>
               </div>

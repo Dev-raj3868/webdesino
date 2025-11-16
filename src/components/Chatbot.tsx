@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Card } from "./ui/card";
@@ -15,16 +15,6 @@ const Chatbot = () => {
     { text: "Hi! I'm WebDesino's assistant. How can I help you today?", isBot: true }
   ]);
   const [inputValue, setInputValue] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
 
   const handleSend = () => {
     if (!inputValue.trim()) return;
@@ -32,14 +22,12 @@ const Chatbot = () => {
     const userMessage = { text: inputValue, isBot: false };
     setMessages(prev => [...prev, userMessage]);
     setInputValue("");
-    setIsTyping(true);
 
-    // Simulate bot typing and response
+    // Simulate bot response
     setTimeout(() => {
       const botResponse = getBotResponse(inputValue.toLowerCase());
       setMessages(prev => [...prev, { text: botResponse, isBot: true }]);
-      setIsTyping(false);
-    }, 1500);
+    }, 500);
   };
 
   const getBotResponse = (input: string): string => {
@@ -61,68 +49,48 @@ const Chatbot = () => {
       {/* Chat Button */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full hero-gradient shadow-elegant hover:shadow-hover transition-all ripple animate-bounce-attention hover:animate-pulse-glow"
-        aria-label="Open chat"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full hero-gradient shadow-elegant hover:shadow-hover transition-all"
       >
         {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
       </Button>
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-24 right-6 z-50 w-96 max-w-[calc(100vw-3rem)] h-[500px] md:h-[600px] flex flex-col shadow-elegant animate-scale-in">
+        <Card className="fixed bottom-24 right-6 z-50 w-96 max-w-[calc(100vw-3rem)] h-[500px] flex flex-col shadow-elegant animate-scale-in">
           <div className="hero-gradient text-primary-foreground p-4 rounded-t-lg">
             <h3 className="font-bold text-lg">WebDesino Assistant</h3>
             <p className="text-sm opacity-90">We're here to help!</p>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`flex ${message.isBot ? "justify-start" : "justify-end"} animate-slide-up`}
+                className={`flex ${message.isBot ? "justify-start" : "justify-end"} animate-fade-in`}
               >
                 <div
-                  className={`max-w-[80%] p-3 rounded-lg transition-all duration-300 ${
+                  className={`max-w-[80%] p-3 rounded-lg ${
                     message.isBot
-                      ? "bg-secondary text-foreground shadow-md"
-                      : "hero-gradient text-primary-foreground shadow-md"
+                      ? "bg-secondary text-foreground"
+                      : "hero-gradient text-primary-foreground"
                   }`}
                 >
                   {message.text}
                 </div>
               </div>
             ))}
-            {isTyping && (
-              <div className="flex justify-start animate-slide-up">
-                <div className="bg-secondary text-foreground p-3 rounded-lg shadow-md">
-                  <div className="flex space-x-2">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-typing" style={{ animationDelay: "0s" }}></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-typing" style={{ animationDelay: "0.2s" }}></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-typing" style={{ animationDelay: "0.4s" }}></div>
-                  </div>
-                </div>
-              </div>
-            )}
-            <div ref={messagesEndRef} />
           </div>
 
-          <div className="p-4 border-t bg-background">
+          <div className="p-4 border-t">
             <div className="flex gap-2">
               <Input
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={(e) => e.key === "Enter" && handleSend()}
                 placeholder="Type your message..."
-                className="flex-1 transition-all focus:ring-2 focus:ring-primary"
-                disabled={isTyping}
+                className="flex-1"
               />
-              <Button 
-                onClick={handleSend} 
-                size="icon" 
-                className="hero-gradient ripple hover:scale-110 transition-transform"
-                disabled={isTyping}
-                aria-label="Send message"
-              >
+              <Button onClick={handleSend} size="icon" className="hero-gradient">
                 <Send size={18} />
               </Button>
             </div>
