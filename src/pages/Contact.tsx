@@ -4,11 +4,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
 // Fix for default marker icon
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -20,6 +19,9 @@ L.Icon.Default.mergeOptions({
 
 const Contact = () => {
   const { toast } = useToast();
+  const mapRef = useRef<HTMLDivElement>(null);
+  const mapInstanceRef = useRef<L.Map | null>(null);
+  
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,6 +29,30 @@ const Contact = () => {
     subject: "",
     message: ""
   });
+
+  useEffect(() => {
+    if (!mapRef.current || mapInstanceRef.current) return;
+
+    // Initialize map
+    const map = L.map(mapRef.current).setView([28.6139, 77.2090], 13);
+    mapInstanceRef.current = map;
+
+    // Add tile layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Add marker
+    const marker = L.marker([28.6139, 77.2090]).addTo(map);
+    marker.bindPopup('<div style="text-align: center; padding: 8px;"><h3 style="font-weight: bold; font-size: 16px; margin-bottom: 4px;">WebDesino</h3><p style="font-size: 14px;">123 Digital Street</p><p style="font-size: 14px;">Tech City, TC 12345</p></div>');
+
+    return () => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+    };
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -198,27 +224,7 @@ const Contact = () => {
             Find Us Here
           </h2>
           <Card className="overflow-hidden shadow-elegant animate-scale-in hover:shadow-hover transition-all duration-500">
-            <div className="h-[500px] w-full relative">
-              <MapContainer 
-                center={[40.7128, -74.0060] as [number, number]} 
-                zoom={13} 
-                scrollWheelZoom={false}
-                style={{ height: '100%', width: '100%', zIndex: 0 }}
-              >
-                <TileLayer
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                />
-                <Marker position={[40.7128, -74.0060] as [number, number]}>
-                  <Popup>
-                    <div className="text-center p-2">
-                      <h3 className="font-bold text-lg mb-1">WebDesino</h3>
-                      <p className="text-sm">123 Digital Street</p>
-                      <p className="text-sm">Tech City, TC 12345</p>
-                    </div>
-                  </Popup>
-                </Marker>
-              </MapContainer>
-            </div>
+            <div ref={mapRef} className="h-[500px] w-full" style={{ zIndex: 0 }} />
           </Card>
         </div>
       </section>
