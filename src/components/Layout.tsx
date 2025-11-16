@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import Navigation from "./Navigation";
 import Chatbot from "./Chatbot";
-import WhatsAppButton from "./WhatsAppButton";
 import { Facebook, Twitter, Instagram, Linkedin, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -14,7 +13,6 @@ const Layout = ({ children }: LayoutProps) => {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">{children}</main>
-      <WhatsAppButton />
       <Chatbot />
       
       {/* Footer */}

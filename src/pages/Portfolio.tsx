@@ -1,4 +1,3 @@
-import SEO from "@/components/SEO";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -75,10 +74,6 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen pt-20">
-      <SEO 
-        title="Our Portfolio - Successful Web Development Projects | WebDesino"
-        description="Browse our portfolio of successful web development, mobile app, and digital marketing projects delivered for clients across Delhi NCR and beyond."
-      />
       {/* Hero Section */}
       <section className="hero-gradient py-20">
         <div className="container mx-auto px-4 text-center animate-fade-in">
