@@ -42,17 +42,19 @@ const Navigation = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative text-foreground hover:text-primary transition-colors font-medium ${
+                className={`relative text-foreground hover:text-primary transition-all duration-300 font-medium group ${
                   location.pathname === link.path ? "text-primary" : ""
                 }`}
               >
                 {link.label}
-                {location.pathname === link.path && (
-                  <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary" />
-                )}
+                <span 
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
+                    location.pathname === link.path ? "w-full" : "w-0 group-hover:w-full"
+                  }`} 
+                />
               </Link>
             ))}
-            <Button className="hero-gradient text-primary-foreground hover:shadow-hover transition-all">
+            <Button className="hero-gradient text-primary-foreground hover:shadow-hover hover:scale-105 transition-all duration-300">
               Get Started
             </Button>
           </div>
@@ -68,20 +70,20 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 animate-fade-in">
+          <div className="md:hidden py-4 animate-fade-in bg-background/95 backdrop-blur-md rounded-lg mt-2">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`block py-3 text-foreground hover:text-primary transition-colors ${
-                  location.pathname === link.path ? "text-primary font-semibold" : ""
+                className={`block py-3 px-4 text-foreground hover:text-primary hover:bg-primary/10 rounded-md transition-all duration-300 hover:translate-x-2 ${
+                  location.pathname === link.path ? "text-primary font-semibold bg-primary/10" : ""
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            <Button className="w-full mt-4 hero-gradient text-primary-foreground">
+            <Button className="w-full mt-4 hero-gradient text-primary-foreground hover:scale-105 transition-all duration-300">
               Get Started
             </Button>
           </div>
