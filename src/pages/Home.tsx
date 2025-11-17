@@ -1005,6 +1005,46 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Team Members Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 animate-fade-in">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+              Meet Our Expert Team
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Talented professionals dedicated to bringing your digital vision to life
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { name: "Sarah Johnson", role: "CEO & Founder", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" },
+              { name: "Michael Chen", role: "Lead Developer", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" },
+              { name: "Emily Rodriguez", role: "UX/UI Designer", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop" },
+              { name: "David Kumar", role: "Marketing Director", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" },
+            ].map((member, index) => (
+              <Card key={index} className="group overflow-hidden hover:shadow-hover transition-all duration-500 hover:-translate-y-2 animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                <div className="relative overflow-hidden">
+                  <img 
+                    src={member.image} 
+                    alt={member.name}
+                    className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </div>
+                <div className="p-6 text-center">
+                  <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                    {member.name}
+                  </h3>
+                  <p className="text-muted-foreground">{member.role}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose Us - Final CTA */}
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
