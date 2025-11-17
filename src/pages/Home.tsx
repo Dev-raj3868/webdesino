@@ -3,8 +3,18 @@ import { Card } from "@/components/ui/card";
 import { ArrowRight, Code, Smartphone, TrendingUp, Palette, Users, Award } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-image.jpg";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const Home = () => {
+  const section1 = useScrollAnimation();
+  const section2 = useScrollAnimation();
+  const section3 = useScrollAnimation();
+  const section4 = useScrollAnimation();
+  const section5 = useScrollAnimation();
+  const section6 = useScrollAnimation();
+  const section7 = useScrollAnimation();
+  const section8 = useScrollAnimation();
+
   const services = [
     {
       icon: <Code className="w-12 h-12" />,
@@ -81,7 +91,12 @@ const Home = () => {
       </section>
 
       {/* Trusted Brands Section */}
-      <section className="py-16 bg-primary">
+      <section 
+        ref={section1.ref as React.RefObject<HTMLElement>}
+        className={`py-16 bg-primary transition-all duration-1000 ${
+          section1.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-primary-foreground animate-fade-in">
             Trusted by Leading Brands
@@ -99,7 +114,12 @@ const Home = () => {
       </section>
 
       {/* Web Design Company Section */}
-      <section className="py-20 bg-background">
+      <section 
+        ref={section2.ref as React.RefObject<HTMLElement>}
+        className={`py-20 bg-background transition-all duration-1000 ${
+          section2.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="animate-fade-in-left">
@@ -138,7 +158,12 @@ const Home = () => {
       </section>
 
       {/* Why Choose WebDesino Section */}
-      <section className="py-20 bg-muted/30">
+      <section 
+        ref={section3.ref as React.RefObject<HTMLElement>}
+        className={`py-20 bg-muted/30 transition-all duration-1000 ${
+          section3.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -212,7 +237,12 @@ const Home = () => {
       </section>
 
       {/* Industries We Serve */}
-      <section className="py-20 bg-background">
+      <section 
+        ref={section4.ref as React.RefObject<HTMLElement>}
+        className={`py-20 bg-background transition-all duration-1000 ${
+          section4.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -259,7 +289,12 @@ const Home = () => {
       </section>
 
       {/* Services Preview */}
-      <section className="py-20 bg-muted/30">
+      <section 
+        ref={section5.ref as React.RefObject<HTMLElement>}
+        className={`py-20 bg-muted/30 transition-all duration-1000 ${
+          section5.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -354,7 +389,12 @@ const Home = () => {
       </section>
 
       {/* Interactive Hover Section */}
-      <section className="py-20 accent-gradient overflow-hidden">
+      <section 
+        ref={section6.ref as React.RefObject<HTMLElement>}
+        className={`py-20 accent-gradient overflow-hidden transition-all duration-1000 ${
+          section6.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-accent-foreground animate-fade-in-left space-y-6">
@@ -406,7 +446,12 @@ const Home = () => {
       </section>
 
       {/* Portfolio & Case Studies */}
-      <section className="py-20 bg-background">
+      <section 
+        ref={section7.ref as React.RefObject<HTMLElement>}
+        className={`py-20 bg-background transition-all duration-1000 ${
+          section7.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 animate-fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -466,7 +511,12 @@ const Home = () => {
       </section>
 
       {/* Local SEO Section */}
-      <section className="py-20 bg-muted/30">
+      <section 
+        ref={section8.ref as React.RefObject<HTMLElement>}
+        className={`py-20 bg-muted/30 transition-all duration-1000 ${
+          section8.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
