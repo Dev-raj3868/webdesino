@@ -16,7 +16,7 @@ const WhatsAppButton = () => {
       onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="fixed bottom-6 right-6 z-[60] bg-[#25D366] text-white rounded-full p-4 shadow-2xl hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] transition-all duration-300 hover:scale-110 animate-bounce-slow group"
+      className="fixed bottom-24 right-6 z-[60] bg-[#25D366] text-white rounded-full p-4 shadow-2xl hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] transition-all duration-300 hover:scale-110 animate-bounce-slow group"
       aria-label="Chat on WhatsApp"
     >
       <MessageCircle className="w-7 h-7 transition-transform duration-300 group-hover:rotate-12" />
