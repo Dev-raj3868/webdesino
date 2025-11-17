@@ -3,6 +3,7 @@ import Navigation from "./Navigation";
 import Chatbot from "./Chatbot";
 import WhatsAppButton from "./WhatsAppButton";
 import DarkModeToggle from "./DarkModeToggle";
+import ScrollToTop from "./ScrollToTop";
 import { Facebook, Twitter, Instagram, Linkedin, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -15,8 +16,9 @@ const Layout = ({ children }: LayoutProps) => {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">{children}</main>
-      <Chatbot />
       <WhatsAppButton />
+      <Chatbot />
+      <ScrollToTop />
       <DarkModeToggle />
       
       {/* Footer */}
